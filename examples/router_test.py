@@ -1,8 +1,9 @@
-from typing import Any, cast
+from typing import cast
 from reactpy import component, html, run
 from reactpy.types import VdomDict
 from reactpy_router import link, route, simple
-from .icon import Icon_Dashboard, ICON
+
+from examples.icon import Icon_Dashboard, ICON
 
 # reactpy-router <Link /> with ICON
 

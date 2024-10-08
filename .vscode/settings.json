@@ -4,7 +4,11 @@
     ],
     "python.analysis.typeCheckingMode": "standard",
     "python.analysis.exclude": [
-        "tmp",
-        ".venv"
-    ]
+        "tmp/**/*.py",
+        ".venv/**/*.py",
+        ".venv/**/*.pyi",
+        "src/js/**/*",
+        ".nox/**/*.*"
+
+    ],
 }

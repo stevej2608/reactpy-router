@@ -6,6 +6,7 @@ Install .venv
 
 In VSCODE close & reopen terminal, then:
 
+    source .venv/bin/activate
     pip install -r requirements.txt
 
 ## Build JS
@@ -14,6 +15,14 @@ Open terminal in ./src/js. Then:
 
     npm install
     npm run build
+
+## Tests
+
+    nox -t test
+
+OR
+
+    pytest
 
 ## Build package
 
