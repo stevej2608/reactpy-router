@@ -37,7 +37,7 @@
       "args": [
         "-o log_cli=1",
         // "-sv",
-        "--headed",
+        // "--headed",
         "tests"
       ],
       "cwd": "${workspaceRoot}",
@@ -56,7 +56,7 @@
       },
       "args": [
         "-o log_cli=1",
-        "--headed",
+        // "--headed",
         "tests/test_core.py"
       ],
       "cwd": "${workspaceRoot}",
@@ -77,8 +77,30 @@
       },
       "args": [
         "-o log_cli=1",
-        "--headed",
+        // "--headed",
         "tests/test_simple.py"
+      ],
+      "cwd": "${workspaceRoot}",
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
+      "justMyCode": false
+    },
+
+
+    {
+      "name": "2d. PyTest (test_nested_routes.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "stopOnEntry": false,
+      "module": "pytest",
+      "env": {
+        "PYTHONPATH": "${cwd}/src"
+      },
+      "args": [
+        // "-o log_cli=1",
+        "--log-cli-level=1",
+        "--headed",
+        "tests/test_nested_routes.py"
       ],
       "cwd": "${workspaceRoot}",
       "console": "internalConsole",

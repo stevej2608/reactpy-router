@@ -5,11 +5,14 @@ from __future__ import annotations
 import re
 import uuid
 from typing import Any, Callable
+import logging
 
 from typing_extensions import TypeAlias, TypedDict
 
 from reactpy_router.core import create_router
 from reactpy_router.types import Route
+
+log = logging.getLogger(__name__)
 
 __all__ = ["router"]
 
@@ -24,11 +27,17 @@ class SimpleResolver:
     """A simple route resolver that uses regex to match paths"""
 
     def __init__(self, route: Route) -> None:
+
+        log.info('SimpleResolver(route=%s)', route.path)
+
         self.element = route.element
         self.pattern, self.converters = parse_path(route.path)
         self.key = self.pattern.pattern
 
     def resolve(self, path: str) -> tuple[Any, dict[str, Any]] | None:
+
+        log.info('resolve() path=%s', path)
+
         match = self.pattern.match(path)
         if match:
             return (
@@ -39,6 +48,30 @@ class SimpleResolver:
 
 
 def parse_path(path: str) -> tuple[re.Pattern[str], ConverterMapping]:
+    """Compile a path specification. The function returns a compiled
+    regular expression and a dict containing the names and types of the
+    parameters to be extracted from future URLs.
+
+    Args:
+        path (str): The path specification to be compiled (eg: "/a/{b:int}/{c:float}/c")
+
+    Raises:
+        ValueError: _description_
+
+    Returns:
+        tuple[re.Pattern[str], ConverterMapping]: The RE used to match the path and the conversion map
+
+    Example:
+    ```
+    The path:
+
+        parse_path("/a/{b:int}/c") 
+
+    will return:
+
+        (re.compile(r"^/a/(?P<b>\d+)/c$"),{"b": int})
+    ```
+    """
     if path == "*":
         return STAR_PATTERN, {}
 

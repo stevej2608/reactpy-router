@@ -7,6 +7,8 @@ from typing import Any, Sequence, TypeVar
 
 from reactpy.core.vdom import is_vdom
 from reactpy.types import ComponentType, Key
+from reactpy.core.types import VdomDict
+from reactpy.core.component import Component
 from typing_extensions import Protocol, Self
 
 
@@ -35,7 +37,7 @@ R = TypeVar("R", bound=Route, contravariant=True)
 class Router(Protocol[R]):
     """Return a component that renders the first matching route"""
 
-    def __call__(self, *routes: R) -> ComponentType:
+    def __call__(self, *routes: R | Component | VdomDict) -> ComponentType:
         ...
 
 

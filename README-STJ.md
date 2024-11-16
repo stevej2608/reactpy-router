@@ -18,6 +18,8 @@ Open terminal in ./src/js. Then:
 
 ## Tests
 
+**!!Run this atleast once after project setup to install playwright correctly!!**
+
     nox -t test
 
 OR
