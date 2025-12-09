@@ -10,31 +10,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 <!--
 Using the following categories, list your changes in this order:
+[Added, Changed, Deprecated, Removed, Fixed, Security]
 
-### Added
--   for new features.
-
-### Changed
--   for changes in existing functionality.
-
-### Deprecated
--   for soon-to-be removed features.
-
-### Removed
--   for removed features.
-
-### Fixed
--   for bug fixes.
-
-### Security
--   for vulnerability fixes.
- -->
+Don't forget to remove deprecated code on each major release!
+-->
 
 <!--changelog-start-->
 
 ## [Unreleased]
 
 -   Nothing (yet)!
+
+## [2.0.0] - 2025-06-14
+
+### Added
+
+-   Support for custom routers.
+
+### Changed
+
+-   Set maximum ReactPy version to `<2.0.0`.
+-   Set minimum ReactPy version to `1.1.0`.
+-   `link` element now calculates URL changes using the client.
+-   Refactoring related to `reactpy>=1.1.0` changes.
+-   Changed ReactPy-Router's method of waiting for the initial URL to be deterministic.
+-   Rename `StarletteResolver` to `ReactPyResolver`.
+
+### Removed
+
+-   `StarletteResolver` is removed in favor of `ReactPyResolver`.
+
+### Fixed
+
+-   Fixed bug where `link` element sometimes would sometimes not retrieve the correct `href` attribute.
 
 ## [1.0.3] - 2024-11-21
 
@@ -110,7 +118,8 @@ Using the following categories, list your changes in this order:
 -   Rename `configure` to `create_router`.
 -   Rename from `idom-router` to `reactpy-router`.
 
-[Unreleased]: https://github.com/reactive-python/reactpy-router/compare/1.0.3...HEAD
+[Unreleased]: https://github.com/reactive-python/reactpy-router/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/reactive-python/reactpy-router/compare/1.0.3...2.0.0
 [1.0.3]: https://github.com/reactive-python/reactpy-router/compare/1.0.2...1.0.3
 [1.0.2]: https://github.com/reactive-python/reactpy-router/compare/1.0.1...1.0.2
 [1.0.1]: https://github.com/reactive-python/reactpy-router/compare/1.0.0...1.0.1
