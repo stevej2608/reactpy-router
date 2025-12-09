@@ -1,0 +1,14 @@
+{
+    "python.analysis.extraPaths": [
+        "./src"
+    ],
+    "python.analysis.typeCheckingMode": "standard",
+    "python.analysis.exclude": [
+        "tmp/**/*.py",
+        ".venv/**/*.py",
+        ".venv/**/*.pyi",
+        "src/js/**/*",
+        ".nox/**/*.*"
+
+    ],
+}
