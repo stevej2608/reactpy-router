@@ -19,7 +19,10 @@ def pytest_addoption(parser) -> None:
 
 def pytest_sessionstart(session):
     """Rebuild the project before running the tests to get the latest JavaScript"""
-    subprocess.run(["hatch", "build", "--clean"], check=True)
+    # Only build if we're not in a hatch test environment
+    # (to avoid "not a builder environment" error)
+    if "hatch-test" not in os.getenv("VIRTUAL_ENV", ""):
+        subprocess.run(["hatch", "build", "--clean"], check=True)
     subprocess.run(["playwright", "install", "chromium"], check=True)
 
 

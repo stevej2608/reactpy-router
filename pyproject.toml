@@ -62,7 +62,7 @@ artifacts = []
 #############################
 
 [tool.hatch.envs.hatch-test]
-extra-dependencies = ["pytest-sugar", "anyio", "reactpy[testing,starlette]"]
+extra-dependencies = ["pytest-sugar", "anyio", "reactpy[testing,starlette]", "uvicorn<0.36.0"]
 randomize = true
 matrix-name-format = "{variable}-{value}"
 
