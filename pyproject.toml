@@ -28,7 +28,7 @@ classifiers = [
   "Environment :: Web Environment",
   "Typing :: Typed",
 ]
-dependencies = ["reactpy>=1.1.0, <2.0.0", "typing_extensions"]
+dependencies = ["reactpy>=2.0.0b4", "typing_extensions"]
 dynamic = ["version"]
 urls.Changelog = "https://reactive-python.github.io/reactpy-router/latest/about/changelog/"
 urls.Documentation = "https://reactive-python.github.io/reactpy-router/latest/"
@@ -62,7 +62,7 @@ artifacts = []
 #############################
 
 [tool.hatch.envs.hatch-test]
-extra-dependencies = ["pytest-sugar", "anyio", "reactpy[testing,starlette]", "uvicorn<0.36.0"]
+extra-dependencies = ["pytest-sugar", "anyio", "reactpy[testing,starlette]", "orjson", "asgi-tools", "asgiref", "servestatic"]
 randomize = true
 matrix-name-format = "{variable}-{value}"
 
