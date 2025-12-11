@@ -72,7 +72,11 @@ def _link(attributes: dict[str, Any], *children: Any) -> VdomDict:
     }
 
     def on_click_callback(_event: dict[str, Any]) -> None:
-        set_location(Location(**_event))
+        # Transform JavaScript location format to ReactPy v2 Location format
+        set_location(Location(
+            path=_event["pathname"],
+            query_string=_event.get("search", "").lstrip("?")
+        ))
 
     return html._(Link({"onClickCallback": on_click_callback, "linkClass": class_name}), html.a(attrs, *children))
 
