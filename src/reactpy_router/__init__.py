@@ -1,4 +1,4 @@
-__version__ = "2.0.1b2"
+__version__ = "2.0.1b4"
 
 
 from reactpy_router.components import link, navigate, route
