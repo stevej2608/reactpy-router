@@ -7,8 +7,9 @@ from logging import getLogger
 from typing import TYPE_CHECKING, Any, Union, cast
 
 from reactpy import component, use_memo, use_state
+from reactpy.core.component import Component
 from reactpy.core.hooks import ConnectionContext, use_connection
-from reactpy.types import ComponentType, Connection, Location, VdomDict
+from reactpy.types import Connection, Location, VdomDict
 
 from reactpy_router.components import History
 from reactpy_router.hooks import RouteState, _route_state_context
@@ -16,8 +17,6 @@ from reactpy_router.resolvers import ReactPyResolver
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
-
-    from reactpy.core.component import Component
 
     from reactpy_router.types import CompiledRoute, MatchedRoute, Resolver, Route, Router
 
@@ -108,11 +107,15 @@ def _add_route_key(match: MatchedRoute, key: str | int) -> Any:
     """Add a key to the VDOM or component on the current route, if it doesn't already have one."""
     element = match.element
     if hasattr(element, "render") and not element.key:
-        element = cast(ComponentType, element)
+        element = cast(Component, element)
         element.key = key
-    elif isinstance(element, dict) and not element.get("key", None):
+    elif isinstance(element, dict):
         element = cast(VdomDict, element)
-        element["key"] = key
+        # In reactpy v2, keys are stored in the attributes dict
+        if "attributes" not in element:
+            element["attributes"] = {}
+        if not element["attributes"].get("key", None):
+            element["attributes"]["key"] = key
     return match
 
 

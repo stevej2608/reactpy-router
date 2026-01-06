@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
 from reactpy import component, html, use_connection, use_ref
+from reactpy.reactjs import component_from_file
 from reactpy.types import Location
-from reactpy.web.module import export, module_from_file
 
 from reactpy_router.hooks import _use_route_state
 from reactpy_router.types import Route
@@ -15,21 +15,21 @@ if TYPE_CHECKING:
     from reactpy.core.component import Component
     from reactpy.core.types import Key, VdomDict
 
-History = export(
-    module_from_file("reactpy-router", file=Path(__file__).parent / "static" / "bundle.js"),
-    ("History"),
+History = component_from_file(
+    file=Path(__file__).parent / "static" / "bundle.js",
+    import_names="History",
 )
 """Client-side portion of history handling"""
 
-Link = export(
-    module_from_file("reactpy-router", file=Path(__file__).parent / "static" / "bundle.js"),
-    ("Link"),
+Link = component_from_file(
+    file=Path(__file__).parent / "static" / "bundle.js",
+    import_names="Link",
 )
 """Client-side portion of link handling"""
 
-Navigate = export(
-    module_from_file("reactpy-router", file=Path(__file__).parent / "static" / "bundle.js"),
-    ("Navigate"),
+Navigate = component_from_file(
+    file=Path(__file__).parent / "static" / "bundle.js",
+    import_names="Navigate",
 )
 """Client-side portion of the navigate component"""
 
